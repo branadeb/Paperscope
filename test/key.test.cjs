@@ -80,7 +80,7 @@ const json = (req, obj, status = 200, extra = {}) => req.respond({ status, heade
   const before = posts.length;
   const pending = await ask('new@uni.edu');
   const sent = posts[before];
-  check('request sends only the email and the app name, with an idempotency key', sent && Object.keys(sent.body).sort().join(',') === 'agent,email' && /Paperscope/.test(sent.body.agent) && sent.idem.length > 8, JSON.stringify(sent));
+  check('request sends only the email and the app name, with an idempotency key', sent && Object.keys(sent.body).sort().join(',') === 'agent,email' && /LitOrbit/.test(sent.body.agent) && sent.idem.length > 8, JSON.stringify(sent));
   check('pending: tells you to check your email', /Check your email/.test(pending) && /new@uni\.edu/.test(pending) && await page.$eval('#key-form', f => f.hidden), pending);
   check('pending key is not used yet', await page.evaluate(() => window.Paperscope.S.settings.apiKey === '' && window.Paperscope.S.settings.pendingKey.key === 'PENDINGKEY'));
   check('pending state: no WCAG A/AA violations', (await axe()).length === 0);

@@ -62,7 +62,7 @@ function route(req) {
 
   await page.goto(BASE + '?nosw#search', { waitUntil: 'load' }); await sleep(300);
   let t = await today();
-  check('without topics or a profile, it asks what you work on', /Tell Paperscope what you work on/.test(t) && /ACS, Wiley, Nature and Science/.test(t) && crCalls.length === 0, t.slice(0, 140));
+  check('without topics or a profile, it asks what you work on', /Tell LitOrbit what you work on/.test(t) && /ACS, Wiley, Nature and Science/.test(t) && crCalls.length === 0, t.slice(0, 140));
   check('setup: no WCAG A/AA violations', (await axe()).length === 0, (await axe()).join(' | '));
   const defaults = await page.$$eval('input[name="today-pub"]:checked', l => l.map(i => i.value).join(','));
   check('ACS, Wiley, Nature and Science are chosen by default', defaults === 'acs,wiley,nature,science', defaults);

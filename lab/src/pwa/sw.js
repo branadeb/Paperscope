@@ -1,4 +1,4 @@
-// Paperscope Lab service worker (separate from the main app's, which lives one folder up): keeps the app itself (one page, its icons and manifest) on the device so it opens offline.
+// LitOrbit Lab service worker (separate from the main app's, which lives one folder up): keeps the app itself (one page, its icons and manifest) on the device so it opens offline.
 // It never stores searches or anything sent to OpenAlex, Crossref, Europe PMC, ORCID or AI services: requests to other sites pass straight through.
 const VERSION = '@@VERSION@@';
 const CACHE = `pslab-${VERSION}`; // not "paperscope-": the main app clears caches with that prefix

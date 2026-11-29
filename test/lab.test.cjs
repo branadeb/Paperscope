@@ -1,4 +1,4 @@
-// Tests Paperscope Lab (dist/lab): isolation from the main app, swipe to sort, read later, taste learning and the night sky.
+// Tests LitOrbit Lab (dist/lab): isolation from the main app, swipe to sort, read later, taste learning and the night sky.
 // Run: node tools/build.mjs && node tools/build.mjs lab/src dist/lab && node test/lab.test.cjs
 'use strict';
 const path = require('path'); const fs = require('fs');
@@ -51,7 +51,7 @@ function route(req) {
   // ---------- the Lab
   await page.goto(BASE + 'lab/#search', { waitUntil: 'load' });
   const lab = await page.evaluate(() => ({ title: document.title, chip: !!document.querySelector('.lab-chip'), note: (document.querySelector('.lab-note') || {}).innerText || '', saved: window.Paperscope.S.saved.size, version: window.Paperscope.version }));
-  check('Lab opens as its own copy, clearly labelled', /Paperscope Lab/.test(lab.title) && lab.chip && /copy for trying new ideas/.test(lab.note) && /lab/.test(lab.version), JSON.stringify(lab).slice(0, 160));
+  check('Lab opens as its own copy, clearly labelled', /LitOrbit Lab/.test(lab.title) && lab.chip && /copy for trying new ideas/.test(lab.note) && /lab/.test(lab.version), JSON.stringify(lab).slice(0, 160));
   check('Lab starts with its own empty storage', lab.saved === 0);
   check('Lab links back to the main app', await page.$eval('.lab-note a', a => a.getAttribute('href')) === '../');
   await page.$eval('#lab-import', b => b.click()); await sleep(200);

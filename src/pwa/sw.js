@@ -1,4 +1,4 @@
-// Paperscope service worker: keeps the app itself (one page, its icons and manifest) on the device so it opens offline.
+// LitOrbit service worker: keeps the app itself (one page, its icons and manifest) on the device so it opens offline.
 // It never stores searches or anything sent to OpenAlex, Crossref, Europe PMC, ORCID or AI services: requests to other sites pass straight through.
 const VERSION = '@@VERSION@@';
 const CACHE = `paperscope-${VERSION}`;

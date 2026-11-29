@@ -9,7 +9,7 @@ const out = join(ROOT, process.argv[2] || 'src/pwa/icons'); // node tools/icons.
 const LAB = process.argv[3] === 'lab';
 const SKY = LAB ? ['#3a2163', '#24143f', '#140b26'] : ['#1c2b5e', '#111c42', '#0a1129'];
 
-// The Paperscope mark (teal and amber rings, a bright core) on the night sky used in the app's header.
+// The LitOrbit mark (teal and amber rings, a bright core) on the night sky used in the app's header.
 const art = ({ rounded, scale = 1 }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
     <radialGradient id="sky" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="${SKY[0]}"/><stop offset=".55" stop-color="${SKY[1]}"/><stop offset="1" stop-color="${SKY[2]}"/></radialGradient>

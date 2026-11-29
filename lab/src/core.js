@@ -1,4 +1,4 @@
-/* Paperscope core logic: text processing, profile extraction, query analysis,
+/* LitOrbit core logic: text processing, profile extraction, query analysis,
  * source normalisation, de-duplication, ranking, explanations and themes.
  * No DOM and no network access here, so everything can be unit-tested in Node. */
 (function (root) {

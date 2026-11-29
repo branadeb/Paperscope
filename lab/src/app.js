@@ -1,8 +1,8 @@
-/* Paperscope UI. Depends on window.Core (core.js). */
+/* LitOrbit UI. Depends on window.Core (core.js). */
 (function () {
   'use strict';
   const C = window.Core;
-  const VERSION = '0.10.0-lab';
+  const VERSION = '0.10.1-lab';
   const PAGE = 10;
   const OA = 'https://api.openalex.org';
   const CR = 'https://api.crossref.org';
@@ -112,7 +112,7 @@
     if (!lim || Number.isNaN(rem)) return;
     S.budget = { limit: lim / 10000, remaining: Math.max(0, rem) / 10000, resetAt: Date.now() + (reset || 0) * 1000, keyed: /[?&]api_key=/.test(url), at: Date.now() };
   }
-  const SEARCH_COST = 0.0025; // typical OpenAlex cost of one Paperscope search, measured
+  const SEARCH_COST = 0.0025; // typical OpenAlex cost of one LitOrbit search, measured
   function budgetText(short) {
     const b = S.budget; if (!b) return '';
     const left = Math.floor(b.remaining / SEARCH_COST);
@@ -194,7 +194,7 @@
     if (view === 'today') renderToday();
     if (view === 'profile') { renderProfileEditor(); renderAI(); const tb = $('#taste-box'); if (tb) tb.innerHTML = tasteHTML(); renderBench(); }
     if (view === 'settings' || view === 'about') { renderAbout(); renderInstall(); }
-    document.title = view === 'search' ? 'Paperscope Lab: experimental copy' : `${VIEW_TITLES[view]}: Paperscope Lab`;
+    document.title = view === 'search' ? 'LitOrbit Lab: experimental copy' : `${VIEW_TITLES[view]}: LitOrbit Lab`;
     updateBack();
   }
   // Open a group in Settings (e.g. the OpenAlex key) and bring it into view.
@@ -617,7 +617,7 @@
       const amb = c.amb;
       el.innerHTML = `<div class="panel ask" role="group" aria-labelledby="ask-h">
         <h3 id="ask-h">“${esc(q)}” is used in quite different fields. Which do you mean?</h3>
-        <p class="small muted">Share of OpenAlex papers using these words. With a profile, Paperscope can usually pick for you.</p>
+        <p class="small muted">Share of OpenAlex papers using these words. With a profile, LitOrbit can usually pick for you.</p>
         <div class="choices">${amb.options.map(o => `<button type="button" class="btn" data-field="${o.id}" data-fname="${esc(o.name)}">${esc(o.name)} <span class="share">${Math.round(o.share * 100)}%</span><br><span class="tiny">${esc(o.fields.slice(0, 3).join(', '))}</span></button>`).join('')}
           <button type="button" class="btn" data-field="all">All fields</button></div>
       </div>`;
@@ -983,9 +983,9 @@
     openSheet(`<h3 id="sheet-h" class="sr-only">More</h3>
       <div class="menu-list">
         ${item('settings', 'Settings', 'Databases, ranking, OpenAlex key, AI answers')}
-        ${item('about', 'About Paperscope', 'How it works, what leaves your device, costs')}
+        ${item('about', 'About LitOrbit', 'How it works, what leaves your device, costs')}
         ${isStandalone() ? '' : item('install', 'Install as an app', 'Home screen icon, opens offline')}
-        <a class="menu-item" href="../"><span>Open the main app</span><small>Paperscope without the Lab experiments</small></a>
+        <a class="menu-item" href="../"><span>Open the main app</span><small>LitOrbit without the Lab experiments</small></a>
       </div>
       <h4 class="menu-h" id="menu-appearance-h">Appearance</h4>
       <div class="seg" role="group" aria-labelledby="menu-appearance-h">${seg}</div>
@@ -1037,12 +1037,12 @@
     let out = '';
     if (cmp) {
       const found = cmp.rows.filter(r => r.found);
-      out = `<p class="small"><strong>${found.length} of ${cmp.rows.length}</strong> pasted titles are in Paperscope’s ${fmt(s.ranked.length)} fetched results${found.length ? ` (positions ${found.map(r => r.position).join(', ')} in the current ranking)` : ''}.</p>
+      out = `<p class="small"><strong>${found.length} of ${cmp.rows.length}</strong> pasted titles are in LitOrbit’s ${fmt(s.ranked.length)} fetched results${found.length ? ` (positions ${found.map(r => r.position).join(', ')} in the current ranking)` : ''}.</p>
         <ul>${cmp.rows.map(r => `<li class="${r.found ? 'found' : 'missing'}">${r.found ? `#${r.position}` : (r.oa ? esc(r.oa) : 'Not retrieved')}: ${esc(r.line)}</li>`).join('')}</ul>
         ${cmp.rows.some(r => !r.found && !r.oa) ? `<button type="button" class="btn small" id="cmp-check">Check OpenAlex for the missing titles</button> <span class="tiny">Sends those titles to OpenAlex; about $0.001 each.</span>` : ''}`;
     }
     $('#compare-holder').innerHTML = `<details class="compare panel" ${cmp ? 'open' : ''}><summary>Compare with Google Scholar</summary>
-      <p class="small">Paperscope cannot query Google Scholar. To compare coverage, <a href="${esc(gs)}" target="_blank" rel="noopener">open the same search in Google Scholar</a>, copy the result titles, and paste them here, one per line.</p>
+      <p class="small">LitOrbit cannot query Google Scholar. To compare coverage, <a href="${esc(gs)}" target="_blank" rel="noopener">open the same search in Google Scholar</a>, copy the result titles, and paste them here, one per line.</p>
       <label class="sr-only" for="cmp-text">Titles from Google Scholar</label><textarea id="cmp-text" placeholder="One title per line">${cmp ? esc(cmp.text) : ''}</textarea>
       <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="cmp-run">Compare</button></div>${out}</details>`;
   }
@@ -1125,7 +1125,7 @@
     if (!list.length) { $('#saved-body').innerHTML = `${skyHTML()}${trailsHTML()}<p class="muted">Papers you save appear here. They are kept in this browser, not in an account.</p>${laterHTML()}`; return; }
     const ot = orbitNow();
     $('#saved-body').innerHTML = `${skyHTML()}${trailsHTML()}<section class="panel orbit" aria-labelledby="orbit-h"><h3 id="orbit-h">Your orbit</h3>
-        ${ot.length ? `<p class="small">What your saved papers have in common: ${esc(ot.slice(0, 10).map(t => t.text).join(', '))}.</p>` : `<p class="small">${list.length < 2 ? 'Save a few more papers and Paperscope will show what they have in common.' : 'Your saved papers share no phrases yet.'}</p>`}
+        ${ot.length ? `<p class="small">What your saved papers have in common: ${esc(ot.slice(0, 10).map(t => t.text).join(', '))}.</p>` : `<p class="small">${list.length < 2 ? 'Save a few more papers and LitOrbit will show what they have in common.' : 'Your saved papers share no phrases yet.'}</p>`}
         <div class="row"><button type="button" class="btn small primary" id="like-saved">Find more like my saved papers</button></div>
         <label class="switch small"><input type="checkbox" id="orbit-lean" ${S.settings.orbitLean !== false ? 'checked' : ''}><span>Lean searches a little towards these phrases<br><span class="tiny">Adds at most 0.06 to a paper’s score (from 3 saved papers on), and says so on the paper. Recent saves count more.</span></span></label></section>
       <h3 class="list-h">List</h3><div class="row" style="margin-bottom:10px">
@@ -1150,7 +1150,7 @@
     const t = exportText(kind);
     const type = kind === 'csv' ? 'text/csv' : 'text/plain';
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([t], { type })); a.download = `paperscope-saved.${kind}`;
+    a.href = URL.createObjectURL(new Blob([t], { type })); a.download = `litorbit-saved.${kind}`;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
@@ -1207,7 +1207,7 @@
       <ul class="chips">${(p[k] || []).map((t, i) => `<li class="chip">${esc(t.text)}${t.expansion ? ` <span class="tiny">(${esc(t.expansion)})</span>` : ''}<button type="button" data-rmterm="${k}:${i}" aria-label="Remove ${esc(t.text)}">×</button></li>`).join('') || '<li class="tiny">None found</li>'}</ul>
       <form class="add-term" data-addterm="${k}"><label class="sr-only" for="add-${k}">Add to ${title}</label><input id="add-${k}" placeholder="Add a term"><button class="btn small" type="submit">Add</button></form></div>`;
     const gl = Object.entries(p.glossary || {});
-    el.innerHTML = `<h2>What Paperscope found</h2>
+    el.innerHTML = `<h2>What LitOrbit found</h2>
       <p class="small muted">From ${esc(p.source || 'your text')}. These terms are used to rank results and to resolve acronyms. They are never sent anywhere.</p>
       ${group('interests', 'Research interests', 'topics you work on')}
       ${group('methods', 'Methods and techniques', 'how you work')}
@@ -1856,9 +1856,9 @@
   ];
   const LIMITS = [
     'Coverage is that of OpenAlex, Crossref and Europe PMC. Google Scholar also indexes many web pages, theses, books and grey literature these sources miss, and its ranking leans heavily on citations.',
-    'OpenAlex’s keyword search covers full text for some papers, so a few results match only in the body text; Paperscope ranks title and abstract matches higher.',
+    'OpenAlex’s keyword search covers full text for some papers, so a few results match only in the body text; LitOrbit ranks title and abstract matches higher.',
     'About a third of papers have no abstract in these sources; their explanations rely on the title and metadata.',
-    'Publication types are only as good as the sources: OpenAlex labels many reviews as “article”. Paperscope adds wording-based guesses, marked with ?.',
+    'Publication types are only as good as the sources: OpenAlex labels many reviews as “article”. LitOrbit adds wording-based guesses, marked with ?.',
     'Profile extraction is rule-based. It can miss terms or pick up names of places and institutions. Check and edit the list.',
     'OpenAlex’s free allowance without a key is small (about 30–50 searches a day here, possibly shared by everyone on the same network). A free key gives 300–500.',
     'Field labels come from OpenAlex’s topic classifier and can be wrong for interdisciplinary papers.',
@@ -2225,7 +2225,7 @@
     keyMsg = { text: 'Asking OpenAlex for a key…' }; renderKey();
     let res, body = {};
     try {
-      res = await fetch(`${OA}/api-keys`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idem }, body: JSON.stringify({ email, agent: 'Paperscope (https://branadeb.github.io/Paperscope/)' }) });
+      res = await fetch(`${OA}/api-keys`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idem }, body: JSON.stringify({ email, agent: 'LitOrbit (https://branadeb.github.io/Paperscope/)' }) });
       try { body = await res.json(); } catch (e) { /* no body */ }
     } catch (e) {
       keyMsg = { warn: true, text: navigator.onLine === false ? 'You’re offline. Try again when you’re connected.' : 'OpenAlex could not be reached. Try again in a moment.' }; renderKey(); return;
@@ -2248,7 +2248,7 @@
     }
     renderKey();
   }
-  // Is the pending key active yet? Once it is, Paperscope starts using it.
+  // Is the pending key active yet? Once it is, LitOrbit starts using it.
   async function checkKey(force) {
     const pend = S.settings.pendingKey; if (!pend || checking) return;
     if (!force && Date.now() - lastCheck < 15000) return;
@@ -2281,9 +2281,9 @@
         <div class="row"><button type="button" class="btn small" id="key-copy">Copy key</button><button type="button" class="btn small quiet" id="key-remove">Remove key</button></div>
         <p class="tiny">To use it on another phone or computer, copy it here and paste it there under “Use a key you already have”.</p>`;
     } else if (pend) {
-      html = `<div class="key-pending"><p class="small"><strong>Check your email.</strong> OpenAlex sent “Activate your OpenAlex API key” to <strong>${esc(pend.email)}</strong>. Click the link in it (look in spam too), then come back: Paperscope switches to the key by itself.</p>
+      html = `<div class="key-pending"><p class="small"><strong>Check your email.</strong> OpenAlex sent “Activate your OpenAlex API key” to <strong>${esc(pend.email)}</strong>. Click the link in it (look in spam too), then come back: LitOrbit switches to the key by itself.</p>
         <div class="row"><button type="button" class="btn small primary" id="key-check">I clicked the link</button><button type="button" class="btn small quiet" id="key-cancel">Cancel</button></div>
-        <p class="tiny">The link works for 7 days. Until then Paperscope keeps using the no-key allowance.</p></div>`;
+        <p class="tiny">The link works for 7 days. Until then LitOrbit keeps using the no-key allowance.</p></div>`;
     } else {
       html = `<p class="small">Without a key you get about $0.10 of OpenAlex use a day, roughly 30–50 searches${S.budget && !S.budget.keyed ? `. ${esc(budgetText(false))}` : '.'} A free key gives 10× that, just for you.</p>`;
     }
@@ -2388,7 +2388,7 @@
         <button type="button" class="btn small primary" id="today-save">Save and check now</button></details>`;
     if (!terms.length) {
       box.innerHTML = `<section class="today" aria-labelledby="today-h"><h2 id="today-h">Papers of the day</h2>
-        <p class="small">Tell Paperscope what you work on, and each day it picks new papers for you from ${esc(pubList)} when you open the app.</p>${settings}</section>`;
+        <p class="small">Tell LitOrbit what you work on, and each day it picks new papers for you from ${esc(pubList)} when you open the app.</p>${settings}</section>`;
       return;
     }
     // While checking, keep showing the last list (or placeholders the first time), so the page does not jump.
@@ -2563,7 +2563,7 @@
     const text = trail.goal === 'origin'
       ? `I traced “${first.title}” (${first.year || '?'}) back ${st.span} years to “${last.title}” (${last.year || '?'}) in ${st.hops} steps.`
       : `I followed “${first.title}” (${first.year || '?'}) forward ${st.span} years to “${last.title}” (${last.year || '?'}) in ${st.hops} steps.`;
-    if (navigator.share) { try { await navigator.share({ title: 'A Paperscope trail', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    if (navigator.share) { try { await navigator.share({ title: 'A LitOrbit trail', text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     try { await navigator.clipboard.writeText(`${text} ${url}`); toast('Trail link copied'); }
     catch (e) {
       const row = $('.trail-summary .tbtns') || $('.trail-list'); if (!row) return;
@@ -2817,9 +2817,9 @@
     const cv = document.createElement('canvas'); cv.width = vb.width * scale; cv.height = (vb.height + foot) * scale;
     const g = cv.getContext('2d'); g.scale(scale, scale);
     g.fillStyle = '#0a1129'; g.fillRect(0, 0, vb.width, vb.height + foot); g.drawImage(img, 0, 0, vb.width, vb.height);
-    g.fillStyle = '#eef2ff'; g.font = '600 15px Georgia, serif'; g.fillText(`My Paperscope sky: ${S.saved.size} paper${S.saved.size === 1 ? '' : 's'}`, 16, vb.height + 28);
+    g.fillStyle = '#eef2ff'; g.font = '600 15px Georgia, serif'; g.fillText(`My LitOrbit sky: ${S.saved.size} paper${S.saved.size === 1 ? '' : 's'}`, 16, vb.height + 28);
     g.fillStyle = '#8f9bc8'; g.font = '12px system-ui, sans-serif'; g.textAlign = 'right'; g.fillText('branadeb.github.io/Paperscope', vb.width - 16, vb.height + 28);
-    cv.toBlob(b => { if (!b) { toast('Could not make the image'); return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-paperscope-sky.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Sky saved as an image'); }, 'image/png');
+    cv.toBlob(b => { if (!b) { toast('Could not make the image'); return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-litorbit-sky.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Sky saved as an image'); }, 'image/png');
   }
   function laterHTML() {
     const list = [...S.later.values()].filter(w => !S.saved.has(w.key)).sort((a, b) => String(b.savedAt || '').localeCompare(String(a.savedAt || '')));
@@ -2934,7 +2934,7 @@
   const pct = x => `${Math.round(100 * x)}%`;
   function benchHTML() {
     const { rows, mean } = benchResults();
-    const intro = `<p class="small">Grade the results of searches you know well, and Paperscope measures which ranking puts the papers you rate highly near the top. Run a search and tap <strong>Grade results</strong>. About 20 searches with 15–30 grades each is enough to compare the rankings. ${GRADE_HELP}</p>`;
+    const intro = `<p class="small">Grade the results of searches you know well, and LitOrbit measures which ranking puts the papers you rate highly near the top. Run a search and tap <strong>Grade results</strong>. About 20 searches with 15–30 grades each is enough to compare the rankings. ${GRADE_HELP}</p>`;
     const tools = `<div class="row"><button type="button" class="btn small" id="bench-export" ${S.bench.length ? '' : 'disabled'}>Export grades</button><label class="btn small" for="bench-import">Import grades</label><input id="bench-import" type="file" accept=".json,application/json" class="sr-only"></div>`;
     if (!rows.length) return `<section class="panel bench" aria-labelledby="bench-h"><h3 id="bench-h">Graded searches</h3>${intro}<p class="small muted">No graded searches yet.</p>${tools}</section>`;
     const cell = (m, k) => `${k === 'p5' ? pct(m[k]) : m[k].toFixed(2)}`;
@@ -2955,8 +2955,8 @@
   function renderBench() { const b = $('#bench-box'); if (b) b.innerHTML = benchHTML(); }
   function exportBench() {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'Paperscope Lab', kind: 'graded-searches', version: 1, exported: new Date().toISOString(), searches: S.bench }, null, 1)], { type: 'application/json' }));
-    a.download = 'paperscope-graded-searches.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'LitOrbit Lab', kind: 'graded-searches', version: 1, exported: new Date().toISOString(), searches: S.bench }, null, 1)], { type: 'application/json' }));
+    a.download = 'litorbit-graded-searches.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
   async function importBench(file) {
     try {
@@ -2971,7 +2971,7 @@
         e.pool = [...map.values()]; Object.assign(e.grades, x.grades); added++;
       });
       persistBench(); renderBench(); toast(`Imported grades for ${added} search${added === 1 ? '' : 'es'}`);
-    } catch (err) { toast('That file is not a Paperscope grades file'); }
+    } catch (err) { toast('That file is not a LitOrbit grades file'); }
   }
 
   function tasteHTML() {
@@ -3013,22 +3013,22 @@
     ios: 'Tap the Share button, then “Add to Home Screen”.',
     android: 'In Chrome, open the ⋮ menu and choose “Install app” or “Add to Home screen”.',
     'mac-safari': 'In Safari, choose File › Add to Dock.',
-    desktop: 'In Chrome or Edge, click the install icon at the right of the address bar, or choose “Install Paperscope” in the browser menu.',
+    desktop: 'In Chrome or Edge, click the install icon at the right of the address bar, or choose “Install LitOrbit” in the browser menu.',
   };
   function renderInstall() {
     const panel = $('#install-panel'); const hint = $('#install-hint'); if (!panel || !hint) return;
     if (isStandalone()) {
-      panel.innerHTML = '<p class="small">You are using Paperscope as an installed app. It opens offline; searching needs a connection. Updates arrive by themselves.</p>';
+      panel.innerHTML = '<p class="small">You are using LitOrbit as an installed app. It opens offline; searching needs a connection. Updates arrive by themselves.</p>';
       hint.innerHTML = ''; return;
     }
     const p = platform();
-    panel.innerHTML = `<p class="small">Put Paperscope on your home screen, dock or Start menu. It opens in its own window without browser bars, opens even when you’re offline (searching still needs a connection), and updates by itself. Nothing to download from a store.</p>
-      ${installEvent ? '<button type="button" class="btn primary" id="install-btn">Install Paperscope</button>' : `<p class="small"><strong>How:</strong> ${esc(INSTALL_STEPS[p])}</p>`}
+    panel.innerHTML = `<p class="small">Put LitOrbit on your home screen, dock or Start menu. It opens in its own window without browser bars, opens even when you’re offline (searching still needs a connection), and updates by itself. Nothing to download from a store.</p>
+      ${installEvent ? '<button type="button" class="btn primary" id="install-btn">Install LitOrbit</button>' : `<p class="small"><strong>How:</strong> ${esc(INSTALL_STEPS[p])}</p>`}
       ${p === 'ios' ? '<p class="tiny">On iPhone and iPad the Home Screen app keeps its own storage, separate from Safari, so saved papers and your profile don’t carry over.</p>' : ''}`;
     const show = !store.get('installHintDismissed', false) && (installEvent || p === 'ios');
     hint.innerHTML = show ? `<div class="install-hint" role="note">
         <img src="icons/icon-192.png" alt="" width="40" height="40">
-        <span>${installEvent ? 'Use Paperscope as an app, with its own icon and window.' : 'Use Paperscope as an app: tap Share, then “Add to Home Screen”.'}</span>
+        <span>${installEvent ? 'Use LitOrbit as an app, with its own icon and window.' : 'Use LitOrbit as an app: tap Share, then “Add to Home Screen”.'}</span>
         <span class="row">${installEvent ? '<button type="button" class="btn small primary" id="install-btn2">Install</button>' : ''}<button type="button" class="btn link" id="install-dismiss">Not now</button></span></div>` : '';
   }
   async function promptInstall() {
@@ -3039,11 +3039,11 @@
     renderInstall();
   }
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; renderInstall(); });
-  window.addEventListener('appinstalled', () => { installEvent = null; store.set('installHintDismissed', true); toast('Paperscope installed'); renderInstall(); });
+  window.addEventListener('appinstalled', () => { installEvent = null; store.set('installHintDismissed', true); toast('LitOrbit installed'); renderInstall(); });
   if ('serviceWorker' in navigator && window.isSecureContext && !/[?&]nosw\b/.test(location.search)) {
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(() => { /* the page still works without offline support */ });
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) toast('Paperscope was updated. Reopen it to use the new version.'); });
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadController) return; const first = !store.get('renameNoticeShown'); store.set('renameNoticeShown', true); toast(first ? 'Paperscope is now called LitOrbit. Your saved papers and settings are kept. Reopen it to use the new version.' : 'LitOrbit was updated. Reopen it to use the new version.'); });
   }
 
   // ---------------------------------------------------------------- init
@@ -3055,4 +3055,5 @@
   if (S.settings.pendingKey) checkKey(true);
   if (S.settings.ai) loadAI(true);
   window.Paperscope = { S, runSearch, benchResults, version: VERSION }; // for debugging and tests
+  window.LitOrbit = window.Paperscope; // the app was called Paperscope until November 2026
 })();

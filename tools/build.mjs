@@ -1,6 +1,6 @@
 // Inlines CSS and JS into one self-contained HTML file.
 // node tools/build.mjs            -> src/      to dist/      (the main app)
-// node tools/build.mjs lab/src dist/lab   (Paperscope Lab, the experimental copy)
+// node tools/build.mjs lab/src dist/lab   (LitOrbit Lab, the experimental copy)
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';

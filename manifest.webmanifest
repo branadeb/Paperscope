@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Paperscope",
-  "short_name": "Paperscope",
+  "name": "LitOrbit",
+  "short_name": "LitOrbit",
   "description": "Free research discovery: search open scholarly databases, ranked against your own research profile, which never leaves your device.",
   "start_url": "./#search",
   "scope": "./",

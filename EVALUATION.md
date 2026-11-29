@@ -1,4 +1,4 @@
-# Paperscope evaluation (12 November 2026)
+# LitOrbit evaluation (12 November 2026)
 
 ## Summary
 
@@ -64,7 +64,7 @@ For "singlet fission tetracene", all 15 top keyword results were on topic (e.g. 
 
 ## Publication types against the sources
 
-| Paper | OpenAlex type | Paperscope shows |
+| Paper | OpenAlex type | LitOrbit shows |
 |---|---|---|
 | Exciton diffusion in organic semiconductors (2015) | article | Review? (inferred: abstract says "are reviewed") |
 | Role of Ion Channels and Transporters in Cell Migration (2012) | review | Review |
@@ -98,11 +98,11 @@ Automated access to Google Scholar is not permitted, so this has to be done in a
 
 1. Pick 10 queries from your own work: 3 specific, 3 broad, 2 ambiguous, 2 interdisciplinary.
 2. For each, open Scholar (the app links to the same query) and copy the first 10 titles.
-3. Paste them into **Compare with Google Scholar** under the results. Record how many Paperscope found and at what positions.
+3. Paste them into **Compare with Google Scholar** under the results. Record how many LitOrbit found and at what positions.
 4. Tap **Check OpenAlex for the missing titles**. Each miss becomes either "In OpenAlex but not retrieved" (a ranking or recall gap) or "Not found in OpenAlex" (a coverage gap).
-5. Separately, rate Paperscope's top 10 as relevant, partly relevant or not relevant to judge precision, which Scholar overlap alone does not measure.
+5. Separately, rate LitOrbit's top 10 as relevant, partly relevant or not relevant to judge precision, which Scholar overlap alone does not measure.
 
-| Query | Scholar top 10 found in Paperscope | Median position | Missed but in OpenAlex | Not in OpenAlex | Paperscope top-10 relevant |
+| Query | Scholar top 10 found in LitOrbit | Median position | Missed but in OpenAlex | Not in OpenAlex | LitOrbit top-10 relevant |
 |---|---|---|---|---|---|
 | | | | | | |
 
@@ -129,7 +129,7 @@ New: a Topics / Authors switch on the search box; author search by name or ORCID
 
 - `/authors?search=Frances Arnold` returns ranked profiles with ORCID, works count, institution and topics (cost $0.001).
 - `/authors/orcid:0000-0002-4027-364X` returns the same profile (free).
-- `/works?filter=author.id:…&group_by=primary_topic.field.id` returns 20 fields for her 848 works ($0.0001). The group counts summed to 847: works with no field are not listed, so Paperscope shows the difference as "Not classified".
+- `/works?filter=author.id:…&group_by=primary_topic.field.id` returns 20 fields for her 848 works ($0.0001). The group counts summed to 847: works with no field are not listed, so LitOrbit shows the difference as "Not classified".
 - `/works?filter=author.id:…,primary_topic.field.id:13` returns only that field's works (452, $0.0001), and `sort=publication_year:asc&per_page=1` returns the first year ($0.0001).
 - `/works/doi:10.7717/peerj.4375` returns the paper (free).
 
@@ -147,9 +147,9 @@ Opening an author costs about $0.0003 in OpenAlex usage (field counts, first yea
 
 **Independent evidence, checked live:**
 
-- His public ORCID record (`pub.orcid.org/v3.0/0000-0003-4764-0737/works`, read from the live Paperscope page in a browser, which also confirmed that ORCID allows these requests from web pages) lists 7 works: four ChemRxiv versions of the lithium-cluster preprint, the JPCL and JCP papers, and the 2016 Molecular Physics paper. None of the collision papers are on it.
+- His public ORCID record (`pub.orcid.org/v3.0/0000-0003-4764-0737/works`, read from the live LitOrbit page in a browser, which also confirmed that ORCID allows these requests from web pages) lists 7 works: four ChemRxiv versions of the lithium-cluster preprint, the JPCL and JCP papers, and the 2016 Molecular Physics paper. None of the collision papers are on it.
 - Crossref's `filter=orcid:0000-0003-4764-0737` returns 6 records with his iD attached by the publisher: the four preprint versions and the JCP and JPCL papers.
-- The 2026 Nature paper (the published version of the preprint) and his 2023 thesis are in the OpenAlex profile but on neither list. The Nature byline reads "Monosij Mondal" with 18 co-authors from the preprint; the thesis byline is "Mondal, Monosij". Paperscope counts both as "likely theirs".
+- The 2026 Nature paper (the published version of the preprint) and his 2023 thesis are in the OpenAlex profile but on neither list. The Nature byline reads "Monosij Mondal" with 18 co-authors from the preprint; the thesis byline is "Mondal, Monosij". LitOrbit counts both as "likely theirs".
 - OpenAlex's full-name filter `raw_author_name.search:Monosij Mondal` returned 12 works, including a 2025 ECS meeting abstract under his full name and several other Mondals (Arup, Ayan, Debabrata). Only works whose byline has his full name are considered, and only those with supporting evidence are added.
 
 **Tested:** 9 new unit checks (49/49 in total) on a fixture with the real record's structure, and 25 new browser checks (93/93 for the author pathway) with a mocked version of this exact case. The checks confirm that the four collision papers are set aside with their reasons; the two unlinked papers, the preprint (shown once, "2 versions") and a no-DOI ORCID entry are added; the Nature paper and thesis are counted as likely; a full-name hit by another Mondal is rejected; the figures and field bars count only checked papers; and the set-aside papers can be shown again. Requests are checked too: the ORCID record is read as JSON, publisher iDs come from Crossref, and missing papers are fetched by DOI. A profile with an empty ORCID record shows no badges and sets nothing aside. axe-core found no WCAG 2 A/AA violations in light or dark mode.
@@ -158,7 +158,7 @@ Opening an author costs about $0.0003 in OpenAlex usage (field counts, first yea
 
 ## Installable app (14 November 2026)
 
-Paperscope is now a progressive web app: a manifest, icons (192 and 512 px, a maskable icon and a 180 px Apple touch icon) and a service worker. The service worker stores only the app itself (one page, its manifest and icons) in a cache named after the build, so each release replaces the last. Page loads try the network first, so updates arrive on the next launch. Requests to OpenAlex, Crossref, Europe PMC, ORCID, jsDelivr or AI services pass straight through and are never stored.
+LitOrbit is now a progressive web app: a manifest, icons (192 and 512 px, a maskable icon and a 180 px Apple touch icon) and a service worker. The service worker stores only the app itself (one page, its manifest and icons) in a cache named after the build, so each release replaces the last. Page loads try the network first, so updates arrive on the next launch. Requests to OpenAlex, Crossref, Europe PMC, ORCID, jsDelivr or AI services pass straight through and are never stored.
 
 **Tested** (`test/pwa.test.cjs`, 26/26, headless Chrome, served like GitHub Pages):
 
@@ -192,13 +192,13 @@ All suites pass after the changes: 43, 32, 93 and 27 browser checks and 49 unit 
 
 ## Free OpenAlex key from inside the app (14 November 2026)
 
-OpenAlex offers an endpoint for requesting a free key on a user's behalf: `POST https://api.openalex.org/api-keys` with `{"email": ...}`. It returns the key, emails an activation link, and the key works once the link is clicked (`403 key_not_activated` until then). These were checked live from the Paperscope page in a browser:
+OpenAlex offers an endpoint for requesting a free key on a user's behalf: `POST https://api.openalex.org/api-keys` with `{"email": ...}`. It returns the key, emails an activation link, and the key works once the link is clicked (`403 key_not_activated` until then). These were checked live from the LitOrbit page in a browser:
 
 - The endpoint accepts requests from the page (a malformed address got a readable `400` with OpenAlex's message).
 - `GET /api-keys` returns the instructions.
 - `X-RateLimit-Limit`, `-Remaining` and `-Reset` are readable from JavaScript. The keyless limit read `1000` credits, which is $0.10 at $0.0001 a credit.
 
-Paperscope now has an email field under About › Settings (link: `#key`). It also shows how much of the day's allowance is left, under the results and in Settings. When OpenAlex refuses, a "Get a free key now" link appears in the warning.
+LitOrbit now has an email field under About › Settings (link: `#key`). It also shows how much of the day's allowance is left, under the results and in Settings. When OpenAlex refuses, a "Get a free key now" link appears in the warning.
 
 **Tested** (`test/key.test.cjs`, 26/26, OpenAlex mocked):
 
@@ -215,7 +215,7 @@ Paperscope now has an email field under About › Settings (link: `#key`). It al
 
 **Not tested live:** an actual key request with a real address and its activation. That needs a real person's email and inbox.
 
-## Paperscope Lab: swipe to sort and your sky (14 November 2026)
+## LitOrbit Lab: swipe to sort and your sky (14 November 2026)
 
 The Lab at `/lab/` is a copy of the main app with its own storage, cache and service worker. The main app's service worker now ignores pages other than its own, so visiting the Lab can never replace the main app's offline copy (tested).
 

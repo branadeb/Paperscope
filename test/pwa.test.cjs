@@ -1,4 +1,4 @@
-// Tests that Paperscope installs and runs as an app: manifest, icons, service worker, offline start, install prompts.
+// Tests that LitOrbit installs and runs as an app: manifest, icons, service worker, offline start, install prompts.
 // Run: node tools/build.mjs && node test/pwa.test.cjs
 'use strict';
 const path = require('path');
@@ -30,14 +30,14 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebK
   const manifestHref = await page.$eval('link[rel="manifest"]', l => l.href);
   check('page links a manifest', manifestHref === `${URL0}manifest.webmanifest`, manifestHref);
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist', 'manifest.webmanifest'), 'utf8'));
-  check('manifest: name, standalone display, start URL inside its scope', m.name === 'Paperscope' && m.short_name === 'Paperscope' && m.display === 'standalone' && m.start_url.startsWith(m.scope) && m.id);
+  check('manifest: name, standalone display, start URL inside its scope', m.name === 'LitOrbit' && m.short_name === 'LitOrbit' && m.display === 'standalone' && m.start_url.startsWith(m.scope) && m.id);
   check('manifest: theme and background match the app header', m.theme_color === '#0c1430' && m.background_color === '#0c1430');
   const sizes = await page.evaluate(async icons => Promise.all(icons.map(i => new Promise(res => { const im = new Image(); im.onload = () => res(`${i.src} ${im.naturalWidth}x${im.naturalHeight} ${i.purpose}`); im.onerror = () => res(`${i.src} missing`); im.src = i.src; }))), m.icons);
   check('icons load at their declared sizes (192 and 512, plus maskable)', sizes.join('|') === 'icons/icon-192.png 192x192 any|icons/icon-512.png 512x512 any|icons/icon-maskable-512.png 512x512 maskable', sizes.join(' | '));
   const apple = await page.evaluate(() => new Promise(res => { const im = new Image(); im.onload = () => res(`${im.naturalWidth}x${im.naturalHeight}`); im.onerror = () => res('missing'); im.src = document.querySelector('link[rel="apple-touch-icon"]').href; }));
   check('Apple touch icon is 180×180', apple === '180x180', apple);
   const appleMeta = await page.evaluate(() => ['apple-mobile-web-app-title', 'apple-mobile-web-app-status-bar-style', 'mobile-web-app-capable'].map(n => (document.querySelector(`meta[name="${n}"]`) || {}).content).join(','));
-  check('iOS home-screen tags present', appleMeta === 'Paperscope,black-translucent,yes', appleMeta);
+  check('iOS home-screen tags present', appleMeta === 'LitOrbit,black-translucent,yes', appleMeta);
   const cdp = await page.createCDPSession();
   const am = await cdp.send('Page.getAppManifest');
   check('Chrome parses the manifest without errors', am.errors.length === 0 && am.url.endsWith('manifest.webmanifest'), JSON.stringify(am.errors));
@@ -61,7 +61,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebK
   await page.setOfflineMode(true);
   await page.reload({ waitUntil: 'load' });
   const off = await page.evaluate(() => ({ title: document.title, hero: !!document.querySelector('#hero'), app: !!window.Paperscope }));
-  check('opens offline', off.app && off.hero && /Paperscope/.test(off.title), JSON.stringify(off));
+  check('opens offline', off.app && off.hero && /LitOrbit/.test(off.title), JSON.stringify(off));
   await page.evaluate(() => { Object.defineProperty(navigator, 'onLine', { get: () => false, configurable: true }); }); // headless Chrome keeps reporting online
   await page.$eval('#q', q => { q.value = 'exciton migration'; });
   await page.$eval('#search-form button', b => b.click());
@@ -74,7 +74,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebK
   await page.goto(URL0 + '#search', { waitUntil: 'load' });
   await page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = () => { window.__prompted = true; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); window.dispatchEvent(e); });
   const hint = await page.$eval('#install-hint', h => h.innerText);
-  check('start screen offers Install when the browser allows it', /Use Paperscope as an app/.test(hint) && !!(await page.$('#install-btn2')), hint);
+  check('start screen offers Install when the browser allows it', /Use LitOrbit as an app/.test(hint) && !!(await page.$('#install-btn2')), hint);
   await page.screenshot({ path: path.join(OUT, 'pwa-hint.png') });
   await page.$eval('#install-btn2', b => b.click());
   check('Install opens the browser’s install dialog', await page.evaluate(() => window.__prompted === true));
@@ -116,7 +116,7 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebK
   await app.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'standalone', { get: () => true }); });
   await app.goto(URL0 + '?nosw&by=author#about', { waitUntil: 'load' });
   const appPanel = await app.$eval('#install-panel', p => p.innerText);
-  check('installed: About says so and shows no install steps', /using Paperscope as an installed app/.test(appPanel) && !/How:/.test(appPanel), appPanel);
+  check('installed: About says so and shows no install steps', /using LitOrbit as an installed app/.test(appPanel) && !/How:/.test(appPanel), appPanel);
   check('app shortcut “Search by author” opens the Authors pathway', await app.$eval('.pathways [data-pathway="author"]', b => b.getAttribute('aria-checked')) === 'true');
 
   check('no uncaught page errors', errors.length === 0, errors.slice(0, 3).join(' | '));

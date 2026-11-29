@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Paperscope Lab",
-  "short_name": "PS Lab",
-  "description": "Experimental copy of Paperscope for trying new ideas. Separate storage from the main app.",
+  "name": "LitOrbit Lab",
+  "short_name": "LitOrbit Lab",
+  "description": "Experimental copy of LitOrbit for trying new ideas. Separate storage from the main app.",
   "start_url": "./#search",
   "scope": "./",
   "display": "standalone",

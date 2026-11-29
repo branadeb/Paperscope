@@ -7,11 +7,11 @@
 <meta name="theme-color" content="#0c1430">
 <script>try{var a=JSON.parse(localStorage.getItem('paperscope.appearance')||'"auto"');if(a==='light'||a==='dark')document.documentElement.setAttribute('data-appearance',a);}catch(e){}</script>
 <meta name="description" content="Free research discovery: search OpenAlex, Crossref and Europe PMC, ranked against your own research profile, which never leaves your device.">
-<title>Paperscope: find papers that fit your research</title>
+<title>LitOrbit: find papers that fit your research</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%230b7480' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='7.5' fill='none' stroke='%23c47f12' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%230c1430'/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Paperscope">
+<meta name="apple-mobile-web-app-title" content="LitOrbit">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,9 +21,9 @@
 <header class="top">
   <div class="top-inner">
     <button type="button" class="icon-btn nav-back" id="nav-back" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <a class="brand" href="#search" id="home-link" aria-label="Paperscope, back to the start">
+    <a class="brand" href="#search" id="home-link" aria-label="LitOrbit, back to the start">
       <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#4fc8d2" stroke-width="2.4"/><circle cx="16" cy="16" r="7.5" fill="none" stroke="#f0ac4b" stroke-width="2.4"/><circle cx="16" cy="16" r="3" fill="#eef2ff"/></svg>
-      <span>Paperscope</span>
+      <span>LitOrbit</span>
     </a>
     <button type="button" class="icon-btn" id="appearance-btn" aria-label="Appearance: Auto. Tap to change."></button>
   </div>
@@ -95,7 +95,7 @@
   <!-- PROFILE -->
   <section id="view-profile" aria-labelledby="profile-h" hidden>
     <h2 id="profile-h">Your research profile</h2>
-    <p class="lede">Upload a CV or paste a research statement. Paperscope reads it in this browser and lists your interests, methods and areas. Nothing from it is uploaded.</p>
+    <p class="lede">Upload a CV or paste a research statement. LitOrbit reads it in this browser and lists your interests, methods and areas. Nothing from it is uploaded.</p>
     <h3>Import from ORCID</h3>
     <p class="small muted">Builds your profile from your publications in OpenAlex. Your ORCID iD is sent to OpenAlex; your publications are public there already.</p>
     <form id="orcid-form" class="add-term"><label for="orcid" class="sr-only">ORCID iD</label><input id="orcid" autocomplete="off" inputmode="text" placeholder="0000-0002-1825-0097"><button class="btn small primary" type="submit">Import</button></form>
@@ -125,8 +125,9 @@
 
   <!-- ABOUT -->
   <section id="view-about" aria-labelledby="about-h" hidden>
-    <h2 id="about-h">About Paperscope</h2>
-    <p>Paperscope searches free scholarly databases, merges the results and ranks them against your query and, if you add one, your research profile. It is not Google Scholar and does not search the same sources or reproduce its ranking. It is free to use and needs no paid AI service.</p>
+    <h2 id="about-h">About LitOrbit</h2>
+    <p>LitOrbit searches free scholarly databases, merges the results and ranks them against your query and, if you add one, your research profile. It is not Google Scholar and does not search the same sources or reproduce its ranking. It is free to use and needs no paid AI service.</p>
+    <p class="small">LitOrbit was called Paperscope until November 2026. Only the name changed: your saved papers, profile and settings are kept, and the web address is the same.</p>
 
     <h3>What leaves your device</h3>
     <div class="table-wrap"><table>
@@ -148,7 +149,7 @@
     <p class="small muted">Code libraries are downloaded only when needed: pdf.js or mammoth.js from jsDelivr when you open a PDF or Word file, and the optional relevance model from jsDelivr and Hugging Face. These downloads do not include your data. Each service sees your IP address, as with any website.</p>
 
     <h3>Cost and limits</h3>
-    <p class="small">Paperscope has no server: your browser asks the databases directly, so everyone gets their own free allowance and one person’s searching never uses up anyone else’s. OpenAlex meters its free API in dollars: without a key you get about $0.10 of free use a day, with a free key $1 a day. A search here usually uses $0.002–0.003, so that is roughly <strong>30–50 searches a day without a key, or 300–500 with one</strong>; looking up an author uses about the same, and browsing citations or loading more results uses a little more. Paperscope shows what each search used. Without a key the allowance appears to be per network address, so people on the same campus or office network may share it; a free key avoids that. When the allowance runs out, OpenAlex refuses requests until midnight UTC; Paperscope keeps searching Crossref and Europe PMC and marks the results as incomplete. Nobody is billed unless they have bought prepaid credit on openalex.org. Crossref, Europe PMC and ORCID are free and need no key, but may slow down very busy users.</p>
+    <p class="small">LitOrbit has no server: your browser asks the databases directly, so everyone gets their own free allowance and one person’s searching never uses up anyone else’s. OpenAlex meters its free API in dollars: without a key you get about $0.10 of free use a day, with a free key $1 a day. A search here usually uses $0.002–0.003, so that is roughly <strong>30–50 searches a day without a key, or 300–500 with one</strong>; looking up an author uses about the same, and browsing citations or loading more results uses a little more. LitOrbit shows what each search used. Without a key the allowance appears to be per network address, so people on the same campus or office network may share it; a free key avoids that. When the allowance runs out, OpenAlex refuses requests until midnight UTC; LitOrbit keeps searching Crossref and Europe PMC and marks the results as incomplete. Nobody is billed unless they have bought prepaid credit on openalex.org. Crossref, Europe PMC and ORCID are free and need no key, but may slow down very busy users.</p>
 
     <h3 id="install-h">Install as an app</h3>
     <div id="install-panel"></div>
@@ -181,7 +182,7 @@
     <div class="src-check-box"><button type="button" class="btn small" id="check-sources">Check that all databases answer</button><div id="src-check" role="status"></div></div>
 
     <h3>AI answers (optional)</h3>
-    <p class="small">Paperscope can ask an AI model to write a short answer to your search from the abstracts of the top papers, citing each one. It uses your own account with the provider, which bills you directly; Paperscope adds no charge. Your key is kept in this browser only.</p>
+    <p class="small">LitOrbit can ask an AI model to write a short answer to your search from the abstracts of the top papers, citing each one. It uses your own account with the provider, which bills you directly; LitOrbit adds no charge. Your key is kept in this browser only.</p>
     <div class="field"><label for="llm-provider">Provider</label>
       <select id="llm-provider"><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI-compatible service or local model</option></select></div>
     <div class="field"><label for="llm-key">API key</label><input id="llm-key" type="password" autocomplete="off" placeholder="Your own key (optional for a local model)"></div>

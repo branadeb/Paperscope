@@ -216,7 +216,7 @@ function inPage() {
   await app.evaluate(() => navigator.serviceWorker.ready); await app.reload({ waitUntil: 'load' }); await sleep(500);
   const sw = await app.evaluate(() => ({ ctl: !!navigator.serviceWorker.controller, scope: navigator.serviceWorker.controller && new URL(navigator.serviceWorker.controller.scriptURL).pathname }));
   const man = await app.evaluate(async () => { const r = await fetch(document.querySelector('link[rel="manifest"]').href); return r.json(); });
-  check('installable: manifest with name, icons, standalone display, and a Today shortcut; service worker in /lab/', sw.ctl && sw.scope === '/lab/sw.js' && man.name === 'Paperscope Lab' && man.display === 'standalone' && man.icons.some(i => i.sizes === '512x512') && man.shortcuts.some(s => s.url === './#today'), JSON.stringify({ sw, s: man.shortcuts.map(s => s.url) }));
+  check('installable: manifest with name, icons, standalone display, and a Today shortcut; service worker in /lab/', sw.ctl && sw.scope === '/lab/sw.js' && man.name === 'LitOrbit Lab' && man.display === 'standalone' && man.icons.some(i => i.sizes === '512x512') && man.shortcuts.some(s => s.url === './#today'), JSON.stringify({ sw, s: man.shortcuts.map(s => s.url) }));
   await app.setOfflineMode(true); await app.reload({ waitUntil: 'load' }); await sleep(400);
   const off = await app.evaluate(() => ({ app: !!window.Paperscope, tabs: document.querySelectorAll('.tabs a').length, q: !!document.querySelector('#q') }));
   await app.$eval('.tabs a[data-view="saved"]', a => a.click()); await sleep(250);
